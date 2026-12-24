@@ -40,8 +40,7 @@ Sorry_game/
 │   ├── view/               # GUI components (MVC pattern)
 │   └── GameDimensions/     # Board layout and dimensions
 ├── images/                  # Game assets (cards, pawns, board)
-├── out/                     # Compiled Java classes
-└── run.sh                   # Bash script to run the game
+└── run.sh                   # Compiles if needed, then starts the game
 ```
 
 ## Architecture
@@ -56,30 +55,20 @@ This project follows the **MVC (Model-View-Controller)** architectural pattern:
 
 ### Option 1: Using the provided script (Recommended)
 
+From the repository root:
+
 ```bash
-cd /home/rafail/Downloads/Sorry_game
 chmod +x run.sh
 ./run.sh
 ```
 
-### Option 2: Direct Java command
+The script compiles the sources into `out/production/MVC` when the classes are missing, then starts the game.
+
+### Option 2: Compile and run from source
 
 ```bash
-cd /home/rafail/Downloads/Sorry_game
-java -cp out/production/MVC view.View
-```
-
-### Option 3: Compile and run from source
-
-If you need to recompile the project:
-
-```bash
-cd /home/rafail/Downloads/Sorry_game
-
-# Compile all Java source files
-javac -d out/production/MVC -sourcepath src src/view/View.java src/controller/Controller.java src/model/**/*.java src/GameDimensions/GameDim.java
-
-# Run the application
+mkdir -p out/production/MVC
+javac -d out/production/MVC -sourcepath src src/view/View.java src/controller/Controller.java src/model/*/*.java src/GameDimensions/*.java
 java -cp out/production/MVC view.View
 ```
 
@@ -131,7 +120,7 @@ This project was developed as part of an Object-Oriented Programming course, dem
 
 ## Notes
 
-- The game must be run from the project root directory (`Sorry_game/`) as it uses relative paths for image resources
+- The game must be run from the project root directory as it uses relative paths for image resources
 - Ensure all image files in the `images/` directory are present for the game to display correctly
 - Saved game files are stored using Java serialization
 
